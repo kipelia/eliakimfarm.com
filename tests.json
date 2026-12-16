@@ -1,0 +1,100 @@
+[
+  {
+    "name": "Owner creates and manages a farm entry",
+    "sanity": true,
+    "viewport": "desktop",
+    "covers": [
+      "owner authentication",
+      "admin role authorization",
+      "record create and persistence",
+      "form validation",
+      "record deletion confirmation"
+    ],
+    "description": "Verify the owner can create, retain and safely delete an inventory record while required fields are enforced.",
+    "steps": [
+      "Sign in with the app owner's AppDeploy account",
+      "Open Inventory and submit the new-record form without a name",
+      "Confirm the required-name validation appears",
+      "Create a record named Dairy Meal",
+      "Refresh and reopen Inventory",
+      "Delete the Dairy Meal test record and confirm the deletion"
+    ],
+    "expected": "The empty form is rejected, Dairy Meal persists after refresh, and the confirmed deletion removes it from the ledger."
+  },
+  {
+    "name": "Viewer access and WhatsApp contact",
+    "viewport": "desktop",
+    "covers": [
+      "viewer access boundary",
+      "server-enforced forbidden writes",
+      "WhatsApp contact link availability"
+    ],
+    "description": "Verify an ordinary account remains read-only and can open a WhatsApp conversation with the farm contact.",
+    "steps": [
+      "Sign in as a non-owner account",
+      "Open the Herd section and try to submit a direct create request",
+      "Select the WhatsApp contact button",
+      "Verify the WhatsApp destination uses the farm contact number 0745 931 715"
+    ],
+    "expected": "Viewer write calls are denied and the WhatsApp link opens a conversation addressed to +254745931715."
+  },
+  {
+    "name": "Mobile user saves milk record",
+    "viewport": "mobile",
+    "covers": [
+      "responsive mobile UI",
+      "milk record creation",
+      "database persistence"
+    ],
+    "description": "Verify the mobile layout supports saving and reloading a milk yield entry.",
+    "steps": [
+      "Sign in as app owner",
+      "Open Milk and create DK-001 milk record",
+      "Refresh the app"
+    ],
+    "expected": "The new milk entry is visible after reload and the mobile form is usable."
+  },
+  {
+    "name": "Eliakim AI answers using current farm records",
+    "viewport": "desktop",
+    "covers": [
+      "authenticated AI assistant",
+      "farm record context grounding",
+      "AI response rendered in chat"
+    ],
+    "description": "Verify a signed-in user can ask Eliakim AI a dairy farm question and receive a response grounded in the current farm records.",
+    "steps": [
+      "Sign in to the farm system",
+      "Open the Eliakim AI assistant from the floating chat button",
+      "Ask the assistant to summarise the farm records",
+      "Wait for the answer to appear in the conversation"
+    ],
+    "expected": "The assistant returns a readable answer in the chat panel and does not invent missing farm figures."
+  },
+  {
+    "name": "Eliakim AI shows a retry message when unavailable",
+    "viewport": "mobile",
+    "covers": [
+      "AI request failure handling",
+      "mobile assistant layout",
+      "user-visible retry guidance"
+    ],
+    "description": "Verify a temporary assistant API failure is communicated clearly on mobile.",
+    "qa_faults": [
+      {
+        "method": "POST",
+        "path": "/api/assistant/chat",
+        "status": 503,
+        "body_json": {
+          "error": "The farm assistant is temporarily unavailable. Please try again."
+        }
+      }
+    ],
+    "steps": [
+      "Sign in to the farm system on a mobile viewport",
+      "Open Eliakim AI and send a short question",
+      "Wait for the assistant request to fail"
+    ],
+    "expected": "A visible message explains that the assistant could not respond and invites the user to retry."
+  }
+]
